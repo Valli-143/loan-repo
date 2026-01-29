@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Review Application</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card glow">
+    <h2>📋 Review Your Application</h2>
+
+    <p><strong>Name:</strong> {{ data.name }}</p>
+    <p><strong>Loan Amount:</strong> ₹ {{ data.loan_amount }}</p>
+    <p><strong>Tenure:</strong> {{ data.loan_tenure }} years</p>
+    <p><strong>Estimated EMI:</strong> ₹ {{ emi }}</p>
+
+    <div class="health-box health-good">
+        <p>Eligibility Score</p>
+        <h2>{{ score }}/100</h2>
+    </div>
+
+    {% if data.loan_amount|int > max_loan %}
+    <div class="stress-box stress-mid">
+        Recommended Loan: ₹ {{ max_loan }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/submit">
+        <button class="ripple-btn">Confirm & Submit</button>
+    </form>
+
+</div>
+
+</body>
+</html>

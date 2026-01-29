@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Loans</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="card wide">
+    <h2>📄 My Loans</h2>
+
+    {% if loans %}
+        {% for loan in loans %}
+            <div class="loan-card">
+                <p><strong>Loan ID:</strong> {{ loan.id }}</p>
+                <p>Loan Amount: ₹ {{ loan.amount }}</p>
+                <p>Monthly EMI: ₹ {{ loan.emi }}</p>
+                <a href="/loan/{{ loan.id }}" class="view-btn">View EMI Details →</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No loans found</p>
+    {% endif %}
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+
+<div class="card wide">
+    <h3>📊 Loan Dashboard</h3>
+
+    <div class="dashboard-grid">
+
+        <!-- Donut: Loans taken vs limit -->
+        <div class="chart-box">
+            <canvas id="loanCountChart"></canvas>
+        </div>
+
+        <!-- Bar: Paid vs Remaining -->
+        <div class="chart-box">
+            <canvas id="amountChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Full width: Total limit graph -->
+    <div class="chart-box">
+        <canvas id="limitChart"></canvas>
+    </div>
+</div>
+
+<a href="/" class="back-btn">← Apply New Loan</a>
+
+<script>
+/* ================= DATA FROM BACKEND ================= */
+const loans = {{ loans | tojson }};
+const loanCount = loans.length;
+const loanLimit = 5;  // MAX loans allowed (can change)
+
+let totalLoan = 0;
+let amountPaid = 0;
+
+loans.forEach(l => {
+    totalLoan += l.amount;
+    amountPaid += (l.emi * 12); // sample paid calculation
+});
+
+const remainingAmount = Math.max(totalLoan - amountPaid, 0);
+
+/* ================= DONUT CHART ================= */
+new Chart(document.getElementById("loanCountChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Loans Taken", "Loans Available"],
+        datasets: [{
+            data: [loanCount, Math.max(loanLimit - loanCount, 0)],
+            backgroundColor: ["#38bdf8", "#1e293b"],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        plugins: {
+            legend: { labels: { color: "#e6e9ef" } }
+        }
+    }
+});
+
+/* ================= AMOUNT BAR ================= */
+new Chart(document.getElementById("amountChart"), {
+    type: "bar",
+    data: {
+        labels: ["Total Loan", "Amount Paid", "Remaining"],
+        datasets: [{
+            data: [totalLoan, amountPaid, remainingAmount],
+            backgroundColor: ["#38bdf8", "#22c55e", "#ef4444"]
+        }]
+    },
+    options: {
+        scales: {
+            x: { ticks: { color: "#e6e9ef" } },
+            y: { ticks: { color: "#e6e9ef" } }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+
+/* ================= LIMIT BAR ================= */
+new Chart(document.getElementById("limitChart"), {
+    type: "bar",
+    data: {
+        labels: ["Loan Limit", "Used Amount"],
+        datasets: [{
+            data: [500000, totalLoan],
+            backgroundColor: ["#22c55e", "#38bdf8"]
+        }]
+    },
+    options: {
+        scales: {
+            x: { ticks: { color: "#e6e9ef" } },
+            y: { ticks: { color: "#e6e9ef" } }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

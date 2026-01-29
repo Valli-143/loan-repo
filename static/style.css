@@ -1,0 +1,546 @@
+/* ===== GLOBAL ===== */
+body {
+    background: radial-gradient(circle at top, #121a2a, #070b14);
+    font-family: "Segoe UI", sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e8ebf1;
+}
+
+/* ===== CARD ===== */
+.card {
+    position: relative;
+    z-index: 3;
+    background: linear-gradient(180deg, #10192b, #0b1220);
+    width: 440px;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow:
+        0 35px 70px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+/* ===== GLOW ===== */
+.glow {
+    animation: glowPulse 2.4s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { box-shadow: 0 0 18px rgba(0,176,255,0.18); }
+    to   { box-shadow: 0 0 38px rgba(0,176,255,0.45); }
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+    text-align: center;
+    color: #00b0ff;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+}
+
+h3 {
+    color: #dce3f1;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress {
+    height: 6px;
+    background: #26324a;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 12%;
+    background: linear-gradient(90deg, #00b0ff, #26c6da);
+    transition: 0.45s ease;
+}
+
+/* ===== STEPS ===== */
+.step { display: none; }
+.step.active { display: block; animation: slide 0.45s ease; }
+
+@keyframes slide {
+    from { opacity: 0; transform: translateX(45px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== INPUTS ===== */
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    background: #0c1424;
+    border: 1px solid #26324a;
+    color: #e8ebf1;
+    border-radius: 12px;
+    transition: all 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8fa0bf;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #00b0ff;
+    box-shadow: 0 0 0 2px rgba(0,176,255,0.35);
+    outline: none;
+}
+
+/* Valid glow */
+input.valid, select.valid, textarea.valid {
+    box-shadow: 0 0 16px rgba(0,176,255,0.55);
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #00b0ff, #26c6da);
+    color: #070b14;
+    border: none;
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0,176,255,0.45);
+}
+
+button:disabled {
+    background: #394867;
+    color: #a5b1c8;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ===== EMI BOX ===== */
+.emi-box {
+    background: linear-gradient(180deg, #0b1324, #080f1d);
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    margin: 18px 0;
+    transition: 0.3s ease;
+}
+
+.good {
+    border-left: 6px solid #00b0ff;
+}
+
+.bad {
+    border-left: 6px solid #ff6b6b;
+}
+
+/* ===== HEALTH & STRESS ===== */
+.health-box, .stress-box {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 16px;
+    text-align: center;
+    background: #0b1324;
+    transition: 0.3s;
+}
+
+.health-good { border-left: 5px solid #00b0ff; }
+.health-mid  { border-left: 5px solid #ffca28; }
+.health-bad  { border-left: 5px solid #ff6b6b; }
+
+.stress-good { border-left: 5px solid #00b0ff; }
+.stress-mid  { border-left: 5px solid #ffca28; }
+.stress-bad  { border-left: 5px solid #ff6b6b; }
+
+.health-box h4, .stress-box strong {
+    margin-top: 8px;
+}
+
+/* ===== LOADER ===== */
+.loader {
+    display: none;
+    width: 34px;
+    height: 34px;
+    border: 4px solid #26324a;
+    border-top: 4px solid #00b0ff;
+    border-radius: 50%;
+    margin: 18px auto;
+    animation: spin 1s linear infinite;
+}
+
+.processing {
+    display: none;
+    text-align: center;
+    color: #a5b1c8;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== RIPPLE ===== */
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-btn::after {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: rgba(255,255,255,0.2);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 50%;
+    transition: transform 0.45s ease;
+}
+
+.ripple-btn:active::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ===== SHAKE ===== */
+.shake {
+    animation: shake 0.35s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+/* ===== PROGRESS PULSE ===== */
+.pulse {
+    animation: pulse 0.45s;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 rgba(0,176,255,0.4); }
+    70% { box-shadow: 0 0 18px rgba(0,176,255,0.6); }
+    100% { box-shadow: 0 0 0 rgba(0,176,255,0); }
+}
+
+/* ===== LOANS LIST ===== */
+.loan-card {
+    background: #0b1324;
+    padding: 16px;
+    margin: 14px 0;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px #26324a;
+}
+
+.view-btn {
+    display: inline-block;
+    margin-top: 10px;
+    color: #00b0ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.view-btn:hover {
+    text-decoration: underline;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    margin-top: 18px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #26324a;
+    text-align: center;
+}
+
+th {
+    color: #00b0ff;
+    font-weight: 600;
+}
+
+.wide {
+    width: 92%;
+    max-width: 920px;
+}
+
+/* ===== EMI CHART ===== */
+.chart-box {
+    margin: 25px 0;
+    padding: 18px;
+    background: #0b1324;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px #26324a;
+}
+/* ===== BACKGROUND GRADIENT ===== */
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(120deg, #070b14, #0b1220, #0f1c30);
+    background-size: 400% 400%;
+    animation: gradientMove 18s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== FINANCE IMAGE ===== */
+.bg-image {
+    position: fixed;
+    inset: 0;
+    background: url("/static/images/loan_bg.png") no-repeat right center;
+    background-size: 420px auto;
+    opacity: 0.18;
+    animation: floatBg 12s ease-in-out infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatBg {
+    50% { transform: translateY(-20px); }
+}
+
+/* ===== FLOATING ICONS ===== */
+.bg-icons span {
+    position: fixed;
+    font-size: 22px;
+    opacity: 0.15;
+    animation: floatIcon 18s linear infinite;
+    z-index: 1;
+}
+
+.bg-icons span:nth-child(1) { left: 10%; }
+.bg-icons span:nth-child(2) { left: 30%; }
+.bg-icons span:nth-child(3) { left: 50%; }
+.bg-icons span:nth-child(4) { left: 70%; }
+.bg-icons span:nth-child(5) { left: 90%; }
+
+@keyframes floatIcon {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-20vh); }
+}
+
+/* ===== GRAPH LINE ===== */
+.bg-graph {
+    position: fixed;
+    bottom: 15%;
+    width: 120%;
+    opacity: 0.25;
+    z-index: 1;
+}
+
+.bg-graph svg path {
+    fill: none;
+    stroke: #00b0ff;
+    stroke-width: 3;
+    stroke-dasharray: 10 8;
+    animation: graphMove 6s ease-in-out infinite alternate;
+}
+
+@keyframes graphMove {
+    from { stroke-dashoffset: 120; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* ===== KEEP CARD ON TOP ===== */
+.card {
+    position: relative;
+    z-index: 5;
+}
+/* ===== MONEY FLOW BACKGROUND ===== */
+.bg-money {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.bg-money span {
+    position: absolute;
+    font-size: 26px;
+    opacity: 0.18;
+    animation: moneyFloat linear infinite;
+}
+
+/* Different speeds & positions */
+.bg-money span:nth-child(1) { left: 5%;  animation-duration: 18s; }
+.bg-money span:nth-child(2) { left: 15%; animation-duration: 24s; font-size: 22px; }
+.bg-money span:nth-child(3) { left: 30%; animation-duration: 20s; }
+.bg-money span:nth-child(4) { left: 45%; animation-duration: 26s; font-size: 24px; }
+.bg-money span:nth-child(5) { left: 60%; animation-duration: 22s; }
+.bg-money span:nth-child(6) { left: 72%; animation-duration: 30s; font-size: 28px; }
+.bg-money span:nth-child(7) { left: 85%; animation-duration: 19s; }
+.bg-money span:nth-child(8) { left: 95%; animation-duration: 34s; font-size: 20px; }
+
+@keyframes moneyFloat {
+    0% {
+        transform: translateY(120vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.18; }
+    60% {
+        transform: translateY(40vh) rotate(180deg);
+        opacity: 0.25;
+    }
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Keep form always on top */
+.card {
+    position: relative;
+    z-index: 5;
+}
+/* ===== REMOVE FLOATING MONEY ICONS ===== */
+.money,
+.money-icon,
+.floating-icons,
+.bg-icons,
+.currency-icons {
+    display: none !important;
+}
+
+/* Remove pseudo-element icons if used */
+body::before,
+body::after {
+    content: none !important;
+}
+/* =========================================
+   FORCE REMOVE FLOATING MONEY ICONS
+   (Result Page Only)
+========================================= */
+
+/* Kill any icon containers */
+.no-bg-icons .money,
+.no-bg-icons .money-icon,
+.no-bg-icons .floating-icons,
+.no-bg-icons .bg-icons,
+.no-bg-icons .currency,
+.no-bg-icons .currency-icons,
+.no-bg-icons .icon-layer {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Kill pseudo-element icons */
+.no-bg-icons::before,
+.no-bg-icons::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Kill animated background icon layers */
+.no-bg-icons .background,
+.no-bg-icons .background-icons,
+.no-bg-icons .icon-container {
+    display: none !important;
+}
+/* ===== VIEW MY LOANS BUTTON ===== */
+.view-loans-btn {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    color: #38bdf8;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.view-loans-btn:hover {
+    text-decoration: underline;
+    color: #7dd3fc;
+}
+/* ===== GRAPH SIZE CONTROL (REDUCED) ===== */
+.chart-wrapper {
+    background: #0e141d;
+    padding: 14px;
+    margin: 20px auto;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 1px #2a3242;
+}
+
+/* SMALLER GRAPH SIZE */
+.small-chart {
+    max-width: 500px;   /* 🔽 width reduced */
+    height: 260px;      /* 🔽 height reduced */
+}
+/* =========================
+   GLOBAL PAGE FIX (SCROLL)
+   ========================= */
+body {
+    align-items: flex-start !important; /* FIX top cut */
+    padding-top: 40px;
+    padding-bottom: 60px;
+    overflow-y: auto;
+}
+
+/* =========================
+   MY LOANS PAGE LAYOUT
+   ========================= */
+
+.card.wide {
+    margin: 30px auto;
+}
+
+/* Dashboard grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   CHART SIZE CONTROL
+   ========================= */
+.chart-box {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    padding: 18px;
+    background: #0e141d;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px #2a3242;
+}
+
+.chart-box canvas {
+    max-height: 240px !important;
+}
+
+/* Smaller donut */
+#loanCountChart {
+    max-height: 220px !important;
+}
+
+/* Smaller bar charts */
+#amountChart,
+#limitChart {
+    max-height: 260px !important;
+}

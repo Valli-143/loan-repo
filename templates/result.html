@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ===== ANIMATED MONEY BACKGROUND ===== -->
+<div class="bg-animated">
+    <span>₹</span>
+    <span>💰</span>
+    <span>₹</span>
+    <span>🏦</span>
+    <span>💳</span>
+    <span>₹</span>
+    <span>💰</span>
+</div>
+
+<!-- ===== ANIMATED GRAPH BACKGROUND ===== -->
+<div class="bg-graphs">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+        <path d="M0,200 L150,180 L300,210 L450,160 L600,190 L750,140 L900,170 L1050,120 L1200,150"
+              class="graph-line" />
+    </svg>
+</div>
+
+<!-- ===== RESULT CARD ===== -->
+<div class="card glow" style="text-align:center;">
+
+    {% if status == "Approved" %}
+        <h2 class="success">✅ Loan Approved</h2>
+        <p>Congratulations <b>{{ name }}</b></p>
+
+        <div class="emi-box good">
+            <p>Your Monthly EMI</p>
+            <h1>₹ {{ emi }}</h1>
+        </div>
+
+        <p style="color:#a4b0be; font-size:14px;">
+            Your loan has been approved based on your eligibility and income profile.
+        </p>
+
+    {% else %}
+        <h2 class="fail">❌ Loan Rejected</h2>
+
+        <div class="emi-box bad">
+            <p>Reason</p>
+            <strong>{{ reason }}</strong>
+        </div>
+
+        {% if emi %}
+            <p style="margin-top:10px;">Calculated EMI: ₹ {{ emi }}</p>
+        {% endif %}
+
+        <p style="color:#a4b0be; font-size:14px;">
+            You may try adjusting loan amount or tenure and apply again.
+        </p>
+    {% endif %}
+
+    <a href="/loans" class="view-btn" style="margin-top:15px; display:inline-block;">
+        View My Loans →
+    </a>
+
+</div>
+
+</body>
+</html>

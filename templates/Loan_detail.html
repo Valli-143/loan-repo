@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan EMI Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ===== ANIMATED MONEY BACKGROUND ===== -->
+<div class="bg-animated">
+    <span>₹</span>
+    <span>💰</span>
+    <span>₹</span>
+    <span>🏦</span>
+    <span>💳</span>
+    <span>₹</span>
+    <span>💰</span>
+    <span>₹</span>
+</div>
+
+<!-- ===== ANIMATED GRAPH BACKGROUND ===== -->
+<div class="bg-graphs">
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+        <path d="M0,200 L150,180 L300,210 L450,160 L600,190 L750,140 L900,170 L1050,120 L1200,150"
+              class="graph-line" />
+    </svg>
+</div>
+
+<!-- ===== MAIN CARD ===== -->
+<div class="card wide glow">
+    <h2>📊 EMI Schedule</h2>
+
+    <!-- ===== LOAN SUMMARY ===== -->
+    <div class="emi-box good">
+        <p><strong>Loan ID:</strong> {{ loan.id }}</p>
+        <p><strong>Loan Amount:</strong> ₹ {{ loan.amount }}</p>
+        <p><strong>Tenure:</strong> {{ loan.years }} Years</p>
+        <p><strong>Monthly EMI:</strong> ₹ {{ loan.emi }}</p>
+    </div>
+
+    <!-- 📈 EMI CHART -->
+    <div class="chart-box">
+        <canvas id="emiChart"></canvas>
+    </div>
+
+    <!-- ===== EMI TABLE ===== -->
+    <table>
+        <tr>
+            <th>Month</th>
+            <th>EMI</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Balance</th>
+        </tr>
+
+        {% for row in schedule %}
+        <tr>
+            <td>{{ row.month }}</td>
+            <td>₹ {{ row.emi }}</td>
+            <td>₹ {{ row.principal }}</td>
+            <td>₹ {{ row.interest }}</td>
+            <td>₹ {{ row.balance }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/loans" class="view-btn" style="margin-top:15px; display:inline-block;">
+        ⬅ Back to My Loans
+    </a>
+</div>
+
+<script>
+    // SAFE JSON conversion (Flask best practice)
+    const labels = {{ schedule | map(attribute='month') | list | tojson }};
+    const principalData = {{ schedule | map(attribute='principal') | list | tojson }};
+    const interestData = {{ schedule | map(attribute='interest') | list | tojson }};
+
+    const ctx = document.getElementById('emiChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Principal',
+                    data: principalData,
+                    borderColor: '#2ed573',
+                    backgroundColor: 'rgba(46,213,115,0.15)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Interest',
+                    data: interestData,
+                    borderColor: '#ff6b6b',
+                    backgroundColor: 'rgba(255,107,107,0.15)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#e6e9ef'
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: { color: '#a4b0be' },
+                    grid: { color: '#2a3242' }
+                },
+                y: {
+                    ticks: { color: '#a4b0be' },
+                    grid: { color: '#2a3242' }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
